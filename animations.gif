@@ -1,0 +1,32 @@
+class Pacman {
+    constructor() {
+        this.frame = 0;
+        this.maxFrames = 6; // quantidade de frames no animations.gif
+        this.sprite = document.getElementById("animation");
+        this.x = 200;
+        this.y = 200;
+        this.speed = 2;
+    }
+
+    update() {
+        // Movimento
+        // ...
+
+        // Animação da boca
+        this.frame = (this.frame + 1) % this.maxFrames;
+    }
+
+    draw(ctx) {
+        ctx.drawImage(
+            this.sprite,
+            this.frame * 20, // move o corte para o próximo frame
+            0,
+            20,
+            20,
+            this.x,
+            this.y,
+            20,
+            20
+        );
+    }
+}

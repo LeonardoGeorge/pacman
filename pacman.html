@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <title>Pac-Man JS</title>
+    <style>
+        body {
+            background: black;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            margin: 0;
+        }
+    </style>
+</head>
+
+<body>
+
+    <canvas id="gameCanvas" width="560" height="620"></canvas>
+
+    <!-- Imagens -->
+    <img id="pacman-img" src="pacman.gif" hidden>
+    <img id="ghost-img" src="ghost.gif" hidden>
+
+    <!-- Scripts -->
+    <script src="maze.js"></script>
+    <script src="ghost.js"></script>
+    <script src="pacman.js"></script>
+    <script src="game.js"></script>
+
+</body>
+
+</html>

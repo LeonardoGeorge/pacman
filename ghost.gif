@@ -1,0 +1,37 @@
+class Ghost {
+    constructor(x, y, colorIndex) {
+        this.x = x;
+        this.y = y;
+        this.speed = 1.5;
+        this.sprite = document.getElementById("ghosts");
+
+        this.frame = 0;
+        this.maxFrames = 2; // quantidade de frames por movimento
+        this.colorIndex = colorIndex; // 0=vermelho, 1=rosa, etc.
+    }
+
+    update(pacman) {
+        // perseguição simples
+        if (pacman.x > this.x) this.x += this.speed;
+        if (pacman.x < this.x) this.x -= this.speed;
+        if (pacman.y > this.y) this.y += this.speed;
+        if (pacman.y < this.y) this.y -= this.speed;
+
+        // animação piscando
+        this.frame = (this.frame + 1) % this.maxFrames;
+    }
+
+    draw(ctx) {
+        ctx.drawImage(
+            this.sprite,
+            this.frame * 20,        // escolhe frame 0 ou 1
+            this.colorIndex * 20,   // escolhe a COR do fantasma
+            20,
+            20,
+            this.x,
+            this.y,
+            20,
+            20
+        );
+    }
+}
